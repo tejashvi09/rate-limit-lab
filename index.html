@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate-limit Lab — watch four throttles handle the same traffic</title>
+<meta name="description" content="Fire a stream of requests and watch the four classic rate-limiting algorithms — fixed window, sliding window, leaky bucket, token bucket — allow, deny and smooth it side by side. Runs entirely in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1>Rate-limit&nbsp;<span>Lab</span></h1>
+    </div>
+    <p class="tag">One stream of requests. Four throttles. Watch them disagree.</p>
+    <p class="privacy"><span class="dot" aria-hidden="true"></span>Every algorithm runs live in your browser — the same code ships as a CLI and an npm package.</p>
+  </header>
+
+  <section class="about">
+    <h2>What is this?</h2>
+    <p>A rate limiter decides which requests get through and which get a <code>429 Too Many Requests</code>. There are four classic ways to do it, and they behave differently the moment traffic gets bursty. Fire some requests below — one at a time, a burst of ten, or a steady stream — and watch all four handle the <em>same</em> traffic at once. The <strong>fixed window</strong> is cheapest but lets a burst slip through at the window edge; the <strong>sliding window</strong> fixes that; the <strong>token bucket</strong> welcomes a burst then throttles; the <strong>leaky bucket</strong> admits the same number but <em>smooths</em> them out with a delay.</p>
+  </section>
+
+  <section class="console">
+    <div class="controls">
+      <div class="fire">
+        <button type="button" id="send" class="btn-primary">Send a request</button>
+        <button type="button" id="burst">Burst ×10</button>
+        <button type="button" id="steady" aria-pressed="false">Steady stream</button>
+        <button type="button" id="reset" class="ghost">Reset</button>
+      </div>
+      <div class="knobs">
+        <label>Limit
+          <input type="range" id="limit" min="1" max="20" value="5">
+          <output id="limitOut">5</output>
+        </label>
+        <label>Window
+          <input type="range" id="window" min="500" max="5000" step="250" value="1000">
+          <output id="windowOut">1000ms</output>
+        </label>
+        <label class="rps-knob">Steady rate
+          <input type="range" id="rps" min="1" max="30" value="12">
+          <output id="rpsOut">12 req/s</output>
+        </label>
+      </div>
+    </div>
+
+    <div class="lanes" id="lanes">
+      <!-- lanes injected by app.js -->
+    </div>
+
+    <p class="legend">
+      <span class="k ok" aria-hidden="true"></span> admitted
+      <span class="k queued" aria-hidden="true"></span> admitted, queued (smoothed)
+      <span class="k no" aria-hidden="true"></span> rejected · 429
+    </p>
+
+    <details class="howto">
+      <summary>Run it yourself<span class="chev" aria-hidden="true"></span></summary>
+      <div class="howto-body">
+        <p>The same engine runs on the command line and as a library:</p>
+        <pre class="snip"><code>npx rate-limit-lab --compare --limit 5 --window 1000 --burst 12
+npx rate-limit-lab --algo token --rps 10 --for 2000      # a steady stream
+
+import { createLimiter } from "rate-limit-lab";
+const rl = createLimiter("token", { limit: 5, windowMs: 1000 });
+rl.tryAdmit(Date.now()).allowed;   // true / false</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p>Build #004 of <a href="https://tejashvitiwari.com/builds/">100 Builds</a> · <a href="https://github.com/tejashvi09/rate-limit-lab">source on GitHub</a></p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
