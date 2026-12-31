@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - name: CLI smoke test
+        run: |
+          # A normal run must exit 0 (set -e fails the step otherwise).
+          node dist/cli.js --compare --limit 5 --window 1000 --burst 12 > /dev/null
+          # A bad option must exit non-zero; use an if so pipefail/set -e don't abort first.
+          if node dist/cli.js --algo bogus 2>/dev/null; then
+            echo "expected a usage error to exit non-zero"; exit 1
+          fi
