@@ -1,0 +1,62 @@
+{
+  "name": "rate-limit-lab",
+  "version": "1.0.0",
+  "description": "The four canonical rate-limiting algorithms — fixed window, sliding window, leaky bucket, token bucket — in one engine, with a CLI simulator and an interactive browser lab.",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "bin": {
+    "rate-limit-lab": "dist/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "dist/cli.js",
+    "dist/cli.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:web": "tsc -p tsconfig.web.json",
+    "test": "tsc && node --test dist/test/limiters.test.js dist/test/simulate.test.js",
+    "check": "tsc && node dist/cli.js",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tejashvi09/rate-limit-lab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tejashvi09/rate-limit-lab/issues"
+  },
+  "keywords": [
+    "rate-limiting",
+    "rate-limiter",
+    "token-bucket",
+    "leaky-bucket",
+    "sliding-window",
+    "fixed-window",
+    "throttle",
+    "backend",
+    "cli",
+    "simulator",
+    "100-builds"
+  ],
+  "author": "Tejashvi Tiwari",
+  "homepage": "https://tejashvi09.github.io/rate-limit-lab/",
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.6.0"
+  }
+}
